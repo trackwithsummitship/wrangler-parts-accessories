@@ -2,542 +2,675 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shop Jeep Wrangler parts and accessories. Browse exterior parts, interior accessories, suspension, lighting, wheels and more.">
-  <title>Wrangler Parts & Accessories</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeep Wrangler Parts & Accessories</title>
+<meta name="description" content="Shop quality Jeep Wrangler parts and accessories. Explore exterior, interior, suspension, lighting, wheels and mechanical parts.">
 
-  <style>
-    :root {
-      --blue: #0756a5;
-      --dark-blue: #063768;
-      --orange: #f28c28;
-      --light: #f5f8fc;
-      --text: #243247;
-      --white: #ffffff;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    * { box-sizing: border-box; }
+:root {
+  --blue: #123d62;
+  --dark-blue: #08243d;
+  --orange: #f28c28;
+  --light: #f5f7fa;
+  --white: #fff;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: var(--text);
-      background: var(--white);
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: #222;
+  line-height: 1.6;
+}
 
-    header {
-      background: var(--blue);
-      color: white;
-      padding: 18px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
+header {
+  background: var(--dark-blue);
+  color: white;
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    .logo {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
 
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
+.logo span {
+  color: var(--orange);
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
 
-    .hero {
-      min-height: 390px;
-      padding: 75px 7%;
-      display: flex;
-      align-items: center;
-      background: linear-gradient(110deg, #063768, #0756a5);
-      color: white;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
 
-    .hero-content { max-width: 650px; }
+nav a:hover {
+  color: var(--orange);
+}
 
-    .hero h1 {
-      font-size: clamp(35px, 6vw, 55px);
-      margin: 0 0 18px;
-    }
+.hero {
+  min-height: 480px;
+  background:
+    linear-gradient(rgba(4,20,35,.65), rgba(4,20,35,.75)),
+    url("1798084656049.jpg") center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 70px 8%;
+  color: white;
+}
 
-    .hero p {
-      font-size: 18px;
-      line-height: 1.7;
-    }
+.hero-content {
+  max-width: 650px;
+}
 
-    .btn {
-      display: inline-block;
-      background: var(--orange);
-      color: white;
-      padding: 14px 22px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 12px;
-      border: none;
-      cursor: pointer;
-    }
+.hero h1 {
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
 
-    section { padding: 55px 6%; }
+.hero h1 span {
+  color: var(--orange);
+}
 
-    .section-title {
-      text-align: center;
-      margin-bottom: 30px;
-    }
+.hero p {
+  font-size: 17px;
+  margin-bottom: 28px;
+}
 
-    .section-title h2 {
-      color: var(--dark-blue);
-      font-size: 30px;
-      margin-bottom: 10px;
-    }
+.btn {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  text-decoration: none;
+  padding: 13px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+}
 
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 15px;
-    }
+.btn:hover {
+  background: #d87514;
+}
 
-    .category {
-      background: var(--light);
-      border: 1px solid #e0e8f1;
-      border-radius: 9px;
-      padding: 22px 12px;
-      text-align: center;
-      font-weight: bold;
-      color: var(--dark-blue);
-      cursor: pointer;
-    }
+.section {
+  padding: 55px 6%;
+}
 
-    .category.active,
-    .category:hover {
-      background: var(--blue);
-      color: white;
-    }
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
 
-    .shop-section { background: var(--light); }
+.section-title h2 {
+  color: var(--blue);
+  font-size: 30px;
+}
 
-    .shop-tools {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      max-width: 800px;
-      margin: 0 auto 25px;
-    }
+.section-title p {
+  color: #777;
+}
 
-    .shop-tools input,
-    .shop-tools select {
-      flex: 1;
-      min-width: 180px;
-      padding: 13px;
-      border: 1px solid #ccd6e2;
-      border-radius: 6px;
-      font-size: 15px;
-      background: white;
-    }
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
 
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
-    }
+.category {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  padding: 22px 12px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--blue);
+  transition: .2s;
+}
 
-    .product-card {
-      background: white;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 3px 14px rgba(0,0,0,0.08);
-      display: flex;
-      flex-direction: column;
-    }
+.category:hover,
+.category.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
 
-    .product-media {
-      width: 100%;
-      height: 220px;
-      background: #e9eef4;
-      object-fit: cover;
-    }
+.category span {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
 
-    .media-placeholder {
-      height: 220px;
-      display: grid;
-      place-items: center;
-      color: #65758a;
-      font-weight: bold;
-    }
+.products-section {
+  background: white;
+}
 
-    .product-info { padding: 18px; }
+.filters {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
 
-    .product-info h3 {
-      color: var(--dark-blue);
-      margin: 0 0 10px;
-      font-size: 20px;
-    }
+.filters input,
+.filters select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  min-width: 200px;
+  font-size: 14px;
+  background: white;
+}
 
-    .price {
-      color: var(--blue);
-      font-size: 22px;
-      font-weight: bold;
-      margin: 12px 0;
-    }
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
 
-    .product-info p {
-      line-height: 1.5;
-      margin: 7px 0;
-      overflow-wrap: anywhere;
-    }
+.product-card {
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  transition: .2s;
+}
 
-    .status {
-      display: inline-block;
-      padding: 6px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-top: 8px;
-    }
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 20px rgba(0,0,0,.1);
+}
 
-    .available {
-      background: #e1f6e9;
-      color: #18743b;
-    }
+.product-image {
+  height: 210px;
+  background: #e9edf1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
 
-    .sold {
-      background: #ffe5e5;
-      color: #b42323;
-    }
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-    .product-info .btn {
-      display: block;
-      text-align: center;
-      margin-top: 15px;
-    }
+.no-image {
+  color: #777;
+  font-size: 14px;
+}
 
-    .sold-button {
-      background: #777;
-      cursor: not-allowed;
-    }
+.product-info {
+  padding: 17px;
+}
 
-    .message {
-      text-align: center;
-      padding: 30px 15px;
-      color: #526174;
-      grid-column: 1 / -1;
-    }
+.product-info h3 {
+  color: var(--blue);
+  margin-bottom: 8px;
+}
 
-    .location {
-      text-align: center;
-      line-height: 1.8;
-    }
+.product-info p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
 
-    footer {
-      background: var(--dark-blue);
-      color: white;
-      text-align: center;
-      padding: 28px 15px;
-      line-height: 1.7;
-    }
+.price {
+  color: var(--orange);
+  font-size: 20px;
+  font-weight: bold;
+  margin: 10px 0;
+}
 
-    footer a { color: white; }
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #e4f7e9;
+  color: #20833a;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
 
-    @media (max-width: 600px) {
-      header { justify-content: center; text-align: center; }
-      nav { justify-content: center; }
-      .hero { min-height: 330px; padding: 55px 7%; }
-    }
-  </style>
+.status.sold {
+  background: #ffe7e7;
+  color: #c0392b;
+}
+
+.product-contact {
+  display: block;
+  background: var(--blue);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.product-contact:hover {
+  background: var(--orange);
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 15px;
+  color: #777;
+  grid-column: 1 / -1;
+}
+
+.about {
+  background: #edf3f8;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.about h2 {
+  color: var(--blue);
+  margin-bottom: 15px;
+}
+
+.contact {
+  text-align: center;
+  background: white;
+}
+
+.contact h2 {
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+
+footer {
+  background: var(--dark-blue);
+  color: white;
+  padding: 30px 6%;
+  text-align: center;
+}
+
+footer p {
+  font-size: 14px;
+  margin: 5px;
+}
+
+footer a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: 410px;
+    padding: 55px 7%;
+  }
+
+  .section {
+    padding: 40px 5%;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters input,
+  .filters select {
+    width: 100%;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">WRANGLER PARTS</div>
+  <div class="logo">JEEP <span>WRANGLER</span></div>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#categories">Categories</a>
-    <a href="#shop">Shop</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<main>
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <h1>Find the Right Parts for Your Jeep Wrangler</h1>
-      <p>
-        Discover quality Jeep Wrangler parts and accessories.
-        Explore our selection of exterior parts, interior accessories,
-        suspension upgrades, lighting, wheels and more.
-      </p>
-      <a href="#shop" class="btn">Explore Products</a>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Upgrade Your Jeep <span>Wrangler</span></h1>
+    <p>
+      Discover quality Jeep Wrangler parts and accessories.
+      Find the right upgrades, replacement parts and accessories
+      to make your Jeep stand out.
+    </p>
+    <a href="#products" class="btn">Explore Products</a>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-title">
+    <h2>Shop By Category</h2>
+    <p>Find exactly what your Jeep needs.</p>
+  </div>
+
+  <div class="categories">
+    <div class="category active" data-category="All">
+      <span>🚙</span>All Products
     </div>
-  </section>
-
-  <section id="categories">
-    <div class="section-title">
-      <h2>Shop by Category</h2>
-      <p>Find the parts and accessories you need.</p>
+    <div class="category" data-category="Exterior Parts">
+      <span>🛠️</span>Exterior Parts
     </div>
-
-    <div class="categories" id="categoryButtons">
-      <button class="category active" data-category="All">All Products</button>
-      <button class="category" data-category="Exterior Parts">Exterior Parts</button>
-      <button class="category" data-category="Interior Accessories">Interior Accessories</button>
-      <button class="category" data-category="Suspension & Lift">Suspension & Lift</button>
-      <button class="category" data-category="Lighting">Lighting</button>
-      <button class="category" data-category="Wheels & Tires">Wheels & Tires</button>
-      <button class="category" data-category="Engine & Mechanical">Engine & Mechanical</button>
+    <div class="category" data-category="Interior Accessories">
+      <span>💺</span>Interior Accessories
     </div>
-  </section>
-
-  <section class="shop-section" id="shop">
-    <div class="section-title">
-      <h2>Our Products</h2>
-      <p>Browse available Jeep Wrangler parts and accessories.</p>
+    <div class="category" data-category="Suspension & Lift">
+      <span>⚙️</span>Suspension & Lift
     </div>
-
-    <div class="shop-tools">
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="Search products..."
-        aria-label="Search products"
-      >
-
-      <select id="statusFilter" aria-label="Filter by availability">
-        <option value="All">All Availability</option>
-        <option value="Available">Available</option>
-        <option value="Sold">Sold</option>
-      </select>
+    <div class="category" data-category="Lighting">
+      <span>💡</span>Lighting
     </div>
-
-    <div class="products" id="products">
-      <div class="message">Loading products...</div>
+    <div class="category" data-category="Wheels & Tires">
+      <span>🛞</span>Wheels & Tires
     </div>
-  </section>
-
-  <section id="contact">
-    <div class="section-title">
-      <h2>Contact Us</h2>
-      <p>Have a question about a part? Get in touch with us.</p>
+    <div class="category" data-category="Engine & Mechanical">
+      <span>🔧</span>Engine & Mechanical
     </div>
+  </div>
+</section>
 
-    <div class="location">
-      <h3>Our Location</h3>
-      <p>Phoenix, Arizona, USA</p>
-      <a
-        href="https://www.google.com/maps/search/?api=1&query=Phoenix+Arizona+USA"
-        target="_blank"
-        rel="noopener"
-      >View Location on Google Maps</a>
+<section class="section products-section" id="products">
 
-      <p>Contact us directly through WhatsApp.</p>
-      <a class="btn" href="https://wa.me/16232101543" target="_blank" rel="noopener">
-        Chat on WhatsApp
-      </a>
-    </div>
-  </section>
-</main>
+  <div class="section-title">
+    <h2>Our Products</h2>
+    <p>Browse our available Jeep Wrangler parts and accessories.</p>
+  </div>
+
+  <div class="filters">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search products..."
+    >
+
+    <select id="statusFilter">
+      <option value="All">All Availability</option>
+      <option value="Available">Available</option>
+      <option value="Sold">Sold</option>
+    </select>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <div class="empty">Loading products...</div>
+  </div>
+
+</section>
+
+<section class="section about" id="about">
+  <div class="about-content">
+    <h2>About Us</h2>
+    <p>
+      We are dedicated to helping Jeep Wrangler owners find
+      quality parts and accessories for their vehicles.
+      Explore our product categories and contact us
+      whenever you find something you need.
+    </p>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <h2>Need Help Finding a Part?</h2>
+  <p>Contact us directly and let us help you find what you need.</p>
+  <br>
+  <a
+    class="btn"
+    href="https://wa.me/16232101543"
+    target="_blank"
+  >
+    Message Us on WhatsApp
+  </a>
+</section>
 
 <footer>
-  <strong>WRANGLER PARTS & ACCESSORIES</strong>
-  <p>Phoenix, Arizona, USA</p>
-  <p>WhatsApp: +1 (623) 210-1543</p>
-  <p>&copy; 2026 Wrangler Parts. All rights reserved.</p>
+  <p><strong>Jeep Wrangler Parts & Accessories</strong></p>
+  <p>Phoenix, Arizona</p>
+  <p>Phone: +1 (623) 210-1543</p>
+  <p>
+    <a href="https://wa.me/16232101543" target="_blank">
+      Contact Us
+    </a>
+  </p>
+  <p>© 2026 Jeep Wrangler Parts & Accessories. All rights reserved.</p>
 </footer>
 
-<!-- Firebase -->
+<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
-  const firebaseConfig = {
-    apiKey: "AIzaSyAJW6wUm8UimGkKJrTVAqm5B1KIJW4mZZY",
-    authDomain: "wrangler-parts-accessories.firebaseapp.com",
-    projectId: "wrangler-parts-accessories",
-    storageBucket: "wrangler-parts-accessories.firebasestorage.app",
-    messagingSenderId: "1028096927957",
-    appId: "1:1028096927957:web:785700f7d1bdfea0549a5c"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyAJW6wUm8UimGkKJrTVAqm5B1KIJW4mZZY",
+  authDomain: "wrangler-parts-accessories.firebaseapp.com",
+  projectId: "wrangler-parts-accessories",
+  storageBucket: "wrangler-parts-accessories.firebasestorage.app",
+  messagingSenderId: "1028096927957",
+  appId: "1:1028096927957:web:785700f7d1bdfea0549a5c"
+};
 
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.firestore();
+firebase.initializeApp(firebaseConfig);
 
-  const productsContainer = document.getElementById("products");
-  const searchInput = document.getElementById("searchInput");
-  const statusFilter = document.getElementById("statusFilter");
+const db = firebase.firestore();
+const productGrid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
 
-  let allProducts = [];
-  let selectedCategory = "All";
+let products = [];
+let selectedCategory = "All";
 
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[char]);
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function getImage(media) {
+  if (!Array.isArray(media) || !media.length) return "";
+
+  const item = media[0];
+
+  if (typeof item === "string") return item;
+
+  if (item && typeof item === "object") {
+    return item.url || item.secure_url || item.src || "";
   }
 
-  function formatPrice(value) {
-    if (value === undefined || value === null || value === "") {
-      return "Contact for price";
-    }
+  return "";
+}
 
-    const price = String(value);
-    return /^\$/.test(price) ? price : "$" + price;
+function formatPrice(price) {
+  if (price === undefined || price === null || price === "") {
+    return "Contact for price";
   }
 
-  function renderProducts() {
-    const search = searchInput.value.toLowerCase().trim();
-    const selectedStatus = statusFilter.value;
-
-    const filtered = allProducts.filter(product => {
-      const category = product.category || "";
-      const status = product.status || "Available";
-
-      const matchesCategory =
-        selectedCategory === "All" || category === selectedCategory;
-
-      const searchableText = [
-        product.name,
-        product.description,
-        product.category,
-        product.partNumber,
-        product.compatibility
-      ].join(" ").toLowerCase();
-
-      const matchesSearch = searchableText.includes(search);
-      const matchesStatus =
-        selectedStatus === "All" || status === selectedStatus;
-
-      return matchesCategory && matchesSearch && matchesStatus;
-    });
-
-    if (filtered.length === 0) {
-      productsContainer.innerHTML =
-        '<div class="message">No products found. Please check back soon!</div>';
-      return;
-    }
-
-    productsContainer.innerHTML = filtered.map(product => {
-      const status = product.status || "Available";
-      const isSold = status.toLowerCase() === "sold";
-      const media = Array.isArray(product.media) ? product.media : [];
-
-      const mediaHTML = media.length
-        ? media.map(item => {
-            const url = escapeHTML(item.url || "");
-
-            if (item.type === "video") {
-              return `<video class="product-media" controls preload="metadata">
-                <source src="${url}">
-                Your browser does not support video.
-              </video>`;
-            }
-
-            return `<img class="product-media"
-              src="${url}"
-              alt="${escapeHTML(product.name || "Wrangler part")}"
-              loading="lazy"
-              onerror="this.style.display='none'">`;
-          }).join("")
-        : '<div class="media-placeholder">Product image coming soon</div>';
-
-      const message = encodeURIComponent(
-        "Hello, I am interested in " + (product.name || "this product") +
-        ". Please provide more information."
-      );
-
-      const whatsappLink = "https://wa.me/16232101543?text=" + message;
-
-      return `
-        <article class="product-card">
-          ${mediaHTML}
-
-          <div class="product-info">
-            <h3>${escapeHTML(product.name || "Unnamed Product")}</h3>
-
-            <p class="price">${escapeHTML(formatPrice(product.price))}</p>
-
-            <p><strong>Category:</strong> ${escapeHTML(product.category || "Other")}</p>
-
-            ${product.partNumber
-              ? `<p><strong>Part Number:</strong> ${escapeHTML(product.partNumber)}</p>`
-              : ""}
-
-            ${product.compatibility
-              ? `<p><strong>Fits:</strong> ${escapeHTML(product.compatibility)}</p>`
-              : ""}
-
-            ${product.description
-              ? `<p>${escapeHTML(product.description)}</p>`
-              : ""}
-
-            <span class="status ${isSold ? "sold" : "available"}">
-              ${escapeHTML(status)}
-            </span>
-
-            ${isSold
-              ? '<span class="btn sold-button">Sold</span>'
-              : `<a class="btn" href="${whatsappLink}" target="_blank" rel="noopener">
-                  Enquire on WhatsApp
-                </a>`
-            }
-          </div>
-        </article>
-      `;
-    }).join("");
+  if (typeof price === "number") {
+    return "$" + price.toLocaleString("en-US");
   }
 
-  document.querySelectorAll(".category").forEach(button => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".category").forEach(item =>
-        item.classList.remove("active")
-      );
+  return escapeHTML(price);
+}
 
-      button.classList.add("active");
-      selectedCategory = button.dataset.category;
-      renderProducts();
-    });
+function renderProducts() {
+  const search = searchInput.value.toLowerCase().trim();
+  const status = statusFilter.value;
+
+  const filtered = products.filter(product => {
+    const categoryMatch =
+      selectedCategory === "All" ||
+      product.category === selectedCategory;
+
+    const searchable = [
+      product.name,
+      product.description,
+      product.category,
+      product.partNumber,
+      product.compatibility
+    ].join(" ").toLowerCase();
+
+    const searchMatch = searchable.includes(search);
+
+    const productStatus =
+      String(product.status || "Available").toLowerCase();
+
+    const statusMatch =
+      status === "All" ||
+      (status === "Available" && productStatus !== "sold") ||
+      (status === "Sold" && productStatus === "sold");
+
+    return categoryMatch && searchMatch && statusMatch;
   });
 
-  searchInput.addEventListener("input", renderProducts);
-  statusFilter.addEventListener("change", renderProducts);
+  if (!filtered.length) {
+    productGrid.innerHTML =
+      '<div class="empty">No products found. Please try another search or category.</div>';
+    return;
+  }
 
-  // Automatically listen for product changes in Firestore.
-  db.collection("products").onSnapshot(snapshot => {
-    allProducts = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
+  productGrid.innerHTML = filtered.map(product => {
+    const name = escapeHTML(product.name || "Unnamed Product");
+    const description = escapeHTML(product.description || "");
+    const category = escapeHTML(product.category || "");
+    const compatibility = escapeHTML(product.compatibility || "");
+    const partNumber = escapeHTML(product.partNumber || "");
+    const image = getImage(product.media);
+    const sold = String(product.status || "Available").toLowerCase() === "sold";
 
-    allProducts.sort((a, b) => {
-      const dateA = a.createdAt && a.createdAt.toMillis
-        ? a.createdAt.toMillis() : 0;
-      const dateB = b.createdAt && b.createdAt.toMillis
-        ? b.createdAt.toMillis() : 0;
+    const message = encodeURIComponent(
+      "Hello, I am interested in " + (product.name || "a Jeep part") + "."
+    );
 
-      return dateB - dateA;
+    return `
+      <div class="product-card">
+
+        <div class="product-image">
+          ${image
+            ? `<img src="${escapeHTML(image)}" alt="${name}" loading="lazy">`
+            : '<span class="no-image">Product Image</span>'
+          }
+        </div>
+
+        <div class="product-info">
+          <h3>${name}</h3>
+
+          <p>${description}</p>
+
+          ${category ? `<p><strong>Category:</strong> ${category}</p>` : ""}
+
+          ${partNumber ? `<p><strong>Part Number:</strong> ${partNumber}</p>` : ""}
+
+          ${compatibility ? `<p><strong>Compatibility:</strong> ${compatibility}</p>` : ""}
+
+          <div class="price">${formatPrice(product.price)}</div>
+
+          <span class="status ${sold ? "sold" : ""}">
+            ${sold ? "Sold" : "Available"}
+          </span>
+
+          <a
+            class="product-contact"
+            href="https://wa.me/16232101543?text=${message}"
+            target="_blank"
+          >
+            Enquire on WhatsApp
+          </a>
+        </div>
+
+      </div>
+    `;
+  }).join("");
+}
+
+// Category selection
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".category").forEach(item => {
+      item.classList.remove("active");
     });
 
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
     renderProducts();
 
-  }, error => {
-    console.error("Firebase error:", error);
-    productsContainer.innerHTML =
-      '<div class="message">We could not load products right now. Please try again later.</div>';
+    document.getElementById("products").scrollIntoView({
+      behavior: "smooth"
+    });
   });
+});
+
+// Search and availability
+searchInput.addEventListener("input", renderProducts);
+statusFilter.addEventListener("change", renderProducts);
+
+// Realtime Firestore product loading
+db.collection("products").onSnapshot(snapshot => {
+  products = snapshot.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
+
+  products.sort((a, b) => {
+    const dateA = a.createdAt?.toMillis
+      ? a.createdAt.toMillis()
+      : 0;
+
+    const dateB = b.createdAt?.toMillis
+      ? b.createdAt.toMillis()
+      : 0;
+
+    return dateB - dateA;
+  });
+
+  renderProducts();
+
+}, error => {
+  console.error("Firestore error:", error);
+
+  productGrid.innerHTML =
+    '<div class="empty">Unable to load products. Please try again later.</div>';
+});
 </script>
 
 </body>
