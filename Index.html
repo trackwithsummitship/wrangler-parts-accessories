@@ -1,319 +1,408 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#174a78">
-<title>Wrangler Parts & Accessories | Jeep Parts Store</title>
-<meta name="description" content="Shop Jeep Wrangler parts, upgrades and accessories. Find quality parts for your Wrangler.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop Jeep Wrangler parts and accessories in Phoenix, Arizona.">
+  <title>Wrangler Parts & Accessories | Jeep Parts Store</title>
 
-<style>
-:root {
-  --blue: #174a78;
-  --dark: #102f4d;
-  --orange: #f07824;
-  --light: #f4f7fa;
-  --white: #ffffff;
-  --text: #263746;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--light);
-  color: var(--text);
-}
-header {
-  background: white;
-  padding: 15px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 10px #00000010;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-.logo {
-  color: var(--blue);
-  font-size: 20px;
-  font-weight: 900;
-}
-.logo span { color: var(--orange); }
-nav a {
-  text-decoration: none;
-  color: var(--blue);
-  font-weight: bold;
-  margin-left: 20px;
-  font-size: 14px;
-}
-.hero {
-  min-height: 430px;
-  background:
-    linear-gradient(90deg, #102f4def, #102f4d55),
-    url("https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1800&q=85") center/cover;
-  display: flex;
-  align-items: center;
-  padding: 60px 8%;
-  color: white;
-}
-.hero-content { max-width: 600px; }
-.hero h1 {
-  font-size: clamp(35px, 6vw, 58px);
-  margin: 0 0 18px;
-  line-height: 1.1;
-}
-.hero p {
-  font-size: 17px;
-  line-height: 1.7;
-}
-.btn {
-  display: inline-block;
-  padding: 14px 23px;
-  background: var(--orange);
-  color: white;
-  border: none;
-  border-radius: 5px;
-  text-decoration: none;
-  font-weight: bold;
-  cursor: pointer;
-}
-.btn:hover { background: #d65e12; }
-.section { padding: 55px 7%; }
-.section-title {
-  color: var(--blue);
-  font-size: 28px;
-  margin: 0 0 10px;
-}
-.subtitle {
-  color: #657584;
-  margin-bottom: 25px;
-}
-.categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-  gap: 15px;
-}
-.category {
-  background: white;
-  padding: 23px 12px;
-  text-align: center;
-  border-radius: 9px;
-  border-bottom: 4px solid var(--orange);
-  font-weight: bold;
-  color: var(--blue);
-  cursor: pointer;
-  box-shadow: 0 3px 12px #00000008;
-}
-.category:hover { background: #eaf2fa; }
-.search-area {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 25px 0;
-}
-.search-area input, .search-area select {
-  padding: 14px;
-  border: 1px solid #d5dce4;
-  border-radius: 6px;
-  background: white;
-  flex: 1;
-  min-width: 180px;
-  font-size: 15px;
-}
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 22px;
-}
-.product {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 3px 15px #0000000d;
-}
-.product img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  background: #e5eaf0;
-}
-.product-info { padding: 17px; }
-.product h3 {
-  margin: 0 0 8px;
-  color: var(--blue);
-}
-.product p {
-  color: #687887;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.status {
-  color: #16834a;
-  font-size: 12px;
-  font-weight: bold;
-}
-.contact {
-  background: var(--blue);
-  color: white;
-  text-align: center;
-  padding: 55px 20px;
-}
-.contact h2 { font-size: 30px; }
-.contact p { line-height: 1.7; }
-footer {
-  background: var(--dark);
-  color: white;
-  padding: 25px;
-  text-align: center;
-  font-size: 13px;
-}
-.empty {
-  background: white;
-  padding: 35px;
-  text-align: center;
-  border-radius: 9px;
-  grid-column: 1/-1;
-}
-@media(max-width:600px) {
-  header { padding: 13px 4%; }
-  .logo { font-size: 16px; }
-  nav a { margin-left: 9px; font-size: 12px; }
-  .hero { min-height: 390px; }
-  .section { padding: 40px 5%; }
-}
-</style>
+  <style>
+    :root {
+      --blue: #174a78;
+      --dark: #102f4d;
+      --orange: #f07824;
+      --light: #f4f7fa;
+      --white: #ffffff;
+      --text: #263746;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--white);
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid #e5eaf0;
+    }
+
+    .logo {
+      color: var(--blue);
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+    }
+
+    .hero {
+      background:
+        linear-gradient(rgba(12, 37, 61, .75), rgba(12, 37, 61, .75)),
+        url("https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1800&q=85");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 110px 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 650px;
+      margin: auto auto 25px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--orange);
+      color: white;
+      padding: 13px 24px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .button:hover {
+      background: #d96112;
+    }
+
+    section {
+      padding: 65px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--blue);
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .section-description {
+      text-align: center;
+      margin: 0 auto 35px;
+      max-width: 650px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .category {
+      background: var(--light);
+      border-radius: 8px;
+      padding: 25px 15px;
+      text-align: center;
+      border-bottom: 4px solid var(--orange);
+    }
+
+    .category h3 {
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .shop-section {
+      background: var(--light);
+    }
+
+    .search-box {
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      padding: 14px;
+      margin: 25px auto;
+      border: 1px solid #ccd5df;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .empty-message {
+      text-align: center;
+      padding: 35px 15px;
+      background: white;
+      border-radius: 8px;
+      grid-column: 1 / -1;
+    }
+
+    .empty-message h3 {
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .product-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .product-card h3 {
+      color: var(--blue);
+      margin: 12px 0;
+    }
+
+    .location-section {
+      text-align: center;
+    }
+
+    .location-box {
+      max-width: 650px;
+      margin: auto;
+      padding: 30px;
+      background: var(--light);
+      border-radius: 8px;
+    }
+
+    .location-box h3 {
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .location-box p {
+      margin-bottom: 18px;
+    }
+
+    .contact-section {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      margin-bottom: 12px;
+    }
+
+    .contact-section p {
+      margin-bottom: 22px;
+    }
+
+    footer {
+      background: #0b243a;
+      color: white;
+      text-align: center;
+      padding: 22px 15px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 80px 18px;
+      }
+
+      section {
+        padding: 50px 6%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">WRANGLER <span>PARTS</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#products">Shop</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+  <header>
+    <div class="logo">WRANGLER <span>PARTS</span></div>
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <h1>UPGRADE YOUR WRANGLER.</h1>
-    <p>
-      Discover Jeep Wrangler parts, replacement components
-      and accessories built for performance, style and adventure.
-    </p>
-    <a href="#products" class="btn">EXPLORE PRODUCTS</a>
-  </div>
-</section>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#shop">Shop</a>
+      <a href="#location">Location</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<section class="section">
-  <h2 class="section-title">Shop by Category</h2>
-  <p class="subtitle">Find the right parts for your Jeep Wrangler.</p>
+  <main>
+    <section class="hero" id="home">
+      <h1>Jeep Wrangler Parts & Accessories</h1>
+      <p>
+        Find quality parts and accessories for your Jeep Wrangler.
+        Explore our categories and contact us for product inquiries.
+      </p>
+      <a href="#shop" class="button">Explore Products</a>
+    </section>
 
-  <div class="categories">
-    <div class="category" onclick="filterCategory('Exterior')">Exterior Parts</div>
-    <div class="category" onclick="filterCategory('Interior')">Interior Accessories</div>
-    <div class="category" onclick="filterCategory('Suspension')">Suspension & Lift</div>
-    <div class="category" onclick="filterCategory('Lighting')">Lighting</div>
-    <div class="category" onclick="filterCategory('Wheels')">Wheels & Tires</div>
-    <div class="category" onclick="filterCategory('Engine')">Engine & Mechanical</div>
-  </div>
-</section>
+    <section id="categories">
+      <h2 class="section-title">Shop By Category</h2>
+      <p class="section-description">
+        Explore our range of Jeep Wrangler parts and accessories.
+      </p>
 
-<section class="section" id="products">
-  <h2 class="section-title">Available Parts & Accessories</h2>
-  <p class="subtitle">Browse our product catalogue.</p>
+      <div class="categories">
+        <div class="category">
+          <h3>Exterior Parts</h3>
+          <p>Bumpers, fenders and exterior upgrades.</p>
+        </div>
 
-  <div class="search-area">
-    <input id="search" type="search"
-      placeholder="Search Jeep parts..."
-      oninput="renderProducts()">
+        <div class="category">
+          <h3>Interior Accessories</h3>
+          <p>Interior upgrades and useful accessories.</p>
+        </div>
 
-    <select id="categoryFilter" onchange="renderProducts()">
-      <option value="">All categories</option>
-      <option>Exterior</option>
-      <option>Interior</option>
-      <option>Suspension</option>
-      <option>Lighting</option>
-      <option>Wheels</option>
-      <option>Engine</option>
-    </select>
-  </div>
+        <div class="category">
+          <h3>Suspension & Lift</h3>
+          <p>Suspension upgrades and lift components.</p>
+        </div>
 
-  <div class="products" id="productList">
-    <div class="empty">
-      <h3>New products coming soon!</h3>
-      <p>Our available Jeep Wrangler parts and accessories will appear here.</p>
-    </div>
-  </div>
-</section>
+        <div class="category">
+          <h3>Lighting</h3>
+          <p>Headlights, LED lights and lighting accessories.</p>
+        </div>
 
-<section class="contact" id="contact">
-  <h2>Looking for a Jeep Part?</h2>
-  <p>
-    Contact our team to enquire about product availability,
-    pricing and compatibility with your Jeep Wrangler.
-  </p>
-  <a class="btn" id="contactButton"
-     href="https://wa.me/16232101543"
-     target="_blank" rel="noopener noreferrer">
-    CONTACT SELLER
-  </a>
-  <p>WhatsApp: +1 (623) 210-1543</p>
-</section>
+        <div class="category">
+          <h3>Wheels & Tires</h3>
+          <p>Wheels, tires and related accessories.</p>
+        </div>
 
-<footer>
-  <p>© <span id="year"></span> Wrangler Parts & Accessories.</p>
-  <p>Jeep Wrangler Parts • Upgrades • Accessories</p>
-</footer>
-
-<script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-let products = [];
-
-function renderProducts() {
-  const search = document.getElementById("search").value.toLowerCase();
-  const category = document.getElementById("categoryFilter").value;
-
-  const filtered = products.filter(product =>
-    product.name.toLowerCase().includes(search) &&
-    (!category || product.category === category)
-  );
-
-  const list = document.getElementById("productList");
-
-  if (!filtered.length) {
-    list.innerHTML = `
-      <div class="empty">
-        <h3>No products found</h3>
-        <p>Try another search or category.</p>
-      </div>`;
-    return;
-  }
-
-  list.innerHTML = filtered.map(product => `
-    <div class="product">
-      <img src="${product.image}" alt="${product.name}">
-      <div class="product-info">
-        <h3>${product.name}</h3>
-        <p>${product.description}</p>
-        <div class="status">● ${product.status}</div>
+        <div class="category">
+          <h3>Engine & Mechanical</h3>
+          <p>Mechanical parts and performance components.</p>
+        </div>
       </div>
-    </div>
-  `).join("");
-}
+    </section>
 
-function filterCategory(category) {
-  document.getElementById("categoryFilter").value = category;
-  renderProducts();
-  document.getElementById("products").scrollIntoView();
-}
-</script>
+    <section class="shop-section" id="shop">
+      <h2 class="section-title">Our Products</h2>
+      <p class="section-description">
+        Browse available Jeep Wrangler parts and accessories.
+      </p>
+
+      <input
+        type="search"
+        id="search"
+        class="search-box"
+        placeholder="Search for a part or accessory..."
+        aria-label="Search products"
+      >
+
+      <div class="products" id="product-list">
+        <div class="empty-message">
+          <h3>Products Coming Soon</h3>
+          <p>
+            Our product listings are being prepared.
+            Please contact us for current availability.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-section" id="location">
+      <h2 class="section-title">Our Location</h2>
+      <p class="section-description">
+        Find our shop location in the United States.
+      </p>
+
+      <div class="location-box">
+        <h3>Phoenix, Arizona, USA</h3>
+        <p>Our shop location is listed in Phoenix, Arizona.</p>
+
+        <a
+          class="button"
+          href="https://www.google.com/maps/search/?api=1&query=Phoenix%2C+Arizona%2C+USA"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Location on Map
+        </a>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <h2>Need a Jeep Wrangler Part?</h2>
+      <p>
+        Contact us directly on WhatsApp for product questions
+        and availability.
+      </p>
+
+      <a
+        class="button"
+        href="https://wa.me/16232101543"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Message Us on WhatsApp
+      </a>
+
+      <p style="margin-top: 18px; margin-bottom: 0;">
+        +1 (623) 210-1543
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Wrangler Parts & Accessories. All rights reserved.</p>
+    <p>Phoenix, Arizona, USA</p>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("search");
+
+    searchInput.addEventListener("input", function () {
+      const searchTerm = this.value.trim().toLowerCase();
+      const message = document.querySelector(".empty-message");
+
+      if (message && searchTerm) {
+        message.querySelector("p").textContent =
+          "No products are currently listed. Contact us for availability.";
+      }
+    });
+  </script>
 
 </body>
 </html>
-
